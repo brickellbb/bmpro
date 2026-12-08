@@ -1,0 +1,23 @@
+# Paste into Settings → Automations & scenes → Scripts → ⋮ → Edit in YAML
+# or merge under `script:` in configuration.yaml / packages.
+#
+# Plays a Mixkit service/call-bell sample (double ding) via Alexa SSML.
+# Copy homeassistant/www/call_bell.mp3 to /config/www/call_bell.mp3 on HA
+# so it is reachable at https://<your-ha-host>/local/call_bell.mp3
+
+play_family_room_bell:
+  alias: Play Family Room Bell
+  description: Ring a service/call bell on the Family Room Fire TV Cube
+  icon: mdi:bell-ring
+  mode: single
+  sequence:
+    - action: notify.alexa_media
+      data:
+        target:
+          - media_player.family_room_david_s_fire_tv_cube
+        # Hosted at /config/www/call_bell.mp3 → /local/call_bell.mp3
+        # Change the hostname if your external URL differs.
+        message: >-
+          <audio src='https://brickellhome.duckdns.org/local/call_bell.mp3'/>
+        data:
+          type: tts
