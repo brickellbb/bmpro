@@ -1,0 +1,14 @@
+# Add as a Manual card on any dashboard (Edit dashboard → Add card → Manual).
+# Tapping the button runs script.play_family_room_bell.
+
+type: button
+name: Ring Family Room Bell
+icon: mdi:bell-ring
+show_name: true
+show_icon: true
+tap_action:
+  action: perform-action
+  perform_action: script.play_family_room_bell
+hold_action:
+  action: more-info
+entity: script.play_family_room_bell
