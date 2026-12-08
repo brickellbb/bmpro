@@ -1,19 +1,25 @@
 # Paste into Settings → Automations & scenes → Scripts → ⋮ → Edit in YAML
 # or merge under `script:` in configuration.yaml / packages.
 #
-# Requires Alexa Media Player (or equivalent) on this Fire TV Cube entity.
-# Sound IDs are Amazon built-in SFX — no local media file needed.
+# Uses Alexa Media Player notify + SSML so we can play a short desk/service
+# style ding (not limited to the tiny play_media sound whitelist).
 
 play_family_room_bell:
   alias: Play Family Room Bell
-  description: Ring a bell sound on the Family Room Fire TV Cube
+  description: Ring a short desk/service bell on the Family Room Fire TV Cube
   icon: mdi:bell-ring
   mode: single
   sequence:
-    - action: media_player.play_media
-      target:
-        entity_id: media_player.family_room_david_s_fire_tv_cube
+    - action: notify.alexa_media
       data:
-        media_content_type: sound
-        # Alternatives: bell_02, amzn_sfx_doorbell_chime_01, amzn_sfx_doorbell_chime_02
-        media_content_id: amzn_sfx_church_bell_1x_02
+        target:
+          - media_player.family_room_david_s_fire_tv_cube
+        # Short metallic ding — closest to a teacher/service call bell.
+        # Other options:
+        #   soundbank://soundlibrary/office/amzn_sfx_elevator_bell_1x_01
+        #   soundbank://soundlibrary/musical/amzn_sfx_bell_short_chime_02
+        #   soundbank://soundlibrary/musical/amzn_sfx_bell_timer_01
+        message: >-
+          <audio src='soundbank://soundlibrary/musical/amzn_sfx_bell_short_chime_01'/>
+        data:
+          type: tts
