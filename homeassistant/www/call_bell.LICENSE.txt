@@ -1,0 +1,5 @@
+Primary: Mixkit "Service bell double ding" (asset 588) -> call_bell.mp3
+Alternate: Mixkit "Service bell" (asset 931) -> call_bell_single.mp3
+Source: https://mixkit.co/free-sound-effects/bell/
+License: Mixkit License (free for personal/commercial use; attribution not required)
+Converted to 16 kHz mono 48 kbps MP3 for Alexa SSML playback.

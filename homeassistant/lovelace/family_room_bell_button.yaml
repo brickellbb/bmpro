@@ -2,7 +2,7 @@
 # Tapping the button runs script.play_family_room_bell.
 
 type: button
-name: Ring Family Room Bell
+name: Ring Call Bell
 icon: mdi:bell-ring
 show_name: true
 show_icon: true

@@ -1,12 +1,13 @@
 # Paste into Settings → Automations & scenes → Scripts → ⋮ → Edit in YAML
 # or merge under `script:` in configuration.yaml / packages.
 #
-# Alexa has no dedicated "school bell" clip. The loud electric buzzer is the
-# closest built-in sound; we play it twice for a period-change style ring.
+# Plays a Mixkit service/call-bell sample (double ding) via Alexa SSML.
+# Copy homeassistant/www/call_bell.mp3 to /config/www/call_bell.mp3 on HA
+# so it is reachable at https://<your-ha-host>/local/call_bell.mp3
 
 play_family_room_bell:
   alias: Play Family Room Bell
-  description: Ring a school-period style electric bell on the Family Room Fire TV Cube
+  description: Ring a service/call bell on the Family Room Fire TV Cube
   icon: mdi:bell-ring
   mode: single
   sequence:
@@ -14,13 +15,9 @@ play_family_room_bell:
       data:
         target:
           - media_player.family_room_david_s_fire_tv_cube
-        # Closest Alexa built-in to a school/class-change bell.
-        # Alternatives:
-        #   soundbank://soundlibrary/musical/amzn_sfx_buzz_electronic_01
-        #   soundbank://soundlibrary/musical/amzn_sfx_buzzer_small_01
-        #   soundbank://soundlibrary/musical/amzn_sfx_bell_timer_01
+        # Hosted at /config/www/call_bell.mp3 → /local/call_bell.mp3
+        # Change the hostname if your external URL differs.
         message: >-
-          <audio src='soundbank://soundlibrary/musical/amzn_sfx_buzzer_loud_alarm_01'/>
-          <audio src='soundbank://soundlibrary/musical/amzn_sfx_buzzer_loud_alarm_01'/>
+          <audio src='https://brickellhome.duckdns.org/local/call_bell.mp3'/>
         data:
           type: tts
